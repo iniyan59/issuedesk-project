@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IssueDesk - Complaint Tracking System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>IssueDesk</h1>
+        <p>Web-Based Complaint / Issue Tracking System</p>
+      </div>
+      <button id="clearAllBtn" class="danger-btn">Clear All</button>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="summary-card total">
+        <h3>Total Issues</h3>
+        <p id="totalCount">0</p>
+      </div>
+      <div class="summary-card open">
+        <h3>Open</h3>
+        <p id="openCount">0</p>
+      </div>
+      <div class="summary-card progress">
+        <h3>In Progress</h3>
+        <p id="progressCount">0</p>
+      </div>
+      <div class="summary-card resolved">
+        <h3>Resolved</h3>
+        <p id="resolvedCount">0</p>
+      </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+      <h2>Report New Issue</h2>
+      <form id="issueForm">
+        <div class="form-group">
+          <label for="title">Issue Title</label>
+          <input type="text" id="title" placeholder="Enter issue title" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" placeholder="Describe the issue" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select Category</option>
+              <option value="UI Bug">UI Bug</option>
+              <option value="Backend Bug">Backend Bug</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="General Complaint">General Complaint</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" required>
+              <option value="">Select Priority</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Add Issue</button>
+      </form>
+    </section>
+
+    <!-- Filter / Search -->
+    <section class="controls-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search issues..." />
+      </div>
+
+      <div class="filter-group">
+        <select id="statusFilter">
+          <option value="All">All Status</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <select id="priorityFilter">
+          <option value="All">All Priority</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Issues List -->
+    <section class="issues-section">
+      <div class="issues-header">
+        <h2>Reported Issues</h2>
+      </div>
+      <div id="issuesList" class="issues-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
